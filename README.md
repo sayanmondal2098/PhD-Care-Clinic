@@ -1,6 +1,6 @@
 # PhD Care Clinic
 
-A complete, responsive static website for CSE doctoral and early-career researcher support.
+A responsive static website for academic mentoring of aspiring doctoral researchers and PhD scholars.
 
 ## Run locally
 
@@ -9,8 +9,10 @@ Open `index.html` in a browser, or serve the directory with any static-file serv
 ## Before publishing
 
 1. The enquiry form is configured to open a message addressed to `sayanmondal2098@gmail.com`. It uses the visitor's email application—no data is collected or stored by this static site.
-2. Update any copy, prices or legal/contact details that need to reflect the operating clinic.
-3. In the repository’s **Settings → Pages**, select **GitHub Actions** as the deployment source. This one-time setup is required before the workflow can deploy.
+2. Obtain mentor approval for the profile, qualifications, ACM membership, MINDSPEC association and the free initial conversation. Obtain a professional portrait and verified profile and MINDSPEC URLs before adding them.
+3. Confirm paid session names, durations, fees, inclusions, payment and cancellation policies, contact email, response time and privacy wording before publishing them. The site currently opens an email draft; test the complete enquiry flow with the intended inbox on desktop and mobile.
+4. Publish research contributions and a forthcoming-book feature only after receiving verified citations, links and book details. List workshops only when planned or available. Obtain final mentor approval before public deployment.
+5. In the repository’s **Settings → Pages**, select **GitHub Actions** as the deployment source. This one-time setup is required before the workflow can deploy.
 
 After setup, every push to `main` runs `.github/workflows/deploy-pages.yml` and deploys the latest site automatically. The workflow publishes only the HTML, CSS, JavaScript and logo files needed by the website.
 

@@ -12,15 +12,18 @@ document.querySelectorAll('#site-nav a').forEach((link) => link.addEventListener
   menuButton?.setAttribute('aria-expanded', 'false');
 }));
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  document.documentElement.classList.add('reveal-enabled');
+}
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
@@ -32,7 +35,7 @@ enquiryForm?.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(enquiryForm);
   const subject = encodeURIComponent(`PhD Care Clinic enquiry — ${data.get('topic')}`);
-  const body = encodeURIComponent(`Hello PhD Care Clinic,\n\nMy name: ${data.get('name')}\nMy email: ${data.get('email')}\nFocus area: ${data.get('topic')}\n\nWhat I would like support with:\n${data.get('message') || '(No additional details yet)'}\n\nThank you.`);
-  formStatus.textContent = 'Opening your email app…';
+  const body = encodeURIComponent(`Hello PhD Care Clinic,\n\nMy name: ${data.get('name')}\nMy email: ${data.get('email')}\nAcademic stage: ${data.get('stage')}\nBroad research area: ${data.get('area')}\nSupport requested: ${data.get('topic')}\nTime zone: ${data.get('timezone') || 'Not provided'}\n\nMy question:\n${data.get('message')}\n\nThank you.`);
+  formStatus.textContent = 'Your email app should open with a draft. Please review and send it there.';
   window.location.href = `mailto:${clinicEmail}?subject=${subject}&body=${body}`;
 });
