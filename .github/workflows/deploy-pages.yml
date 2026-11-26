@@ -46,3 +46,11 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait briefly for artifact indexing
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        run: sleep 15
+      - name: Retry deployment after artifact lookup delay
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        id: deployment-retry
+        uses: actions/deploy-pages@v5
