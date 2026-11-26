@@ -29,4 +29,5 @@ The workflow now uses Node 24-based Actions and the pinned Ubuntu 24.04 runner, 
 - `mentor.html` — dedicated Meet Your Mentor profile page
 - `styles.css` — responsive design system and layout
 - `script.js` — mobile navigation, reveal effects and static email enquiry form
+- `images/` — site logo and source images
 - `.github/workflows/deploy-pages.yml` — GitHub Pages CI/CD
