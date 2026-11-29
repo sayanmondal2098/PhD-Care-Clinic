@@ -14,7 +14,7 @@ Open `index.html` in a browser, or serve the directory with any static-file serv
 4. Publish research contributions and a forthcoming-book feature only after receiving verified citations, links and book details. List workshops only when planned or available. Obtain final mentor approval before public deployment.
 5. In the repository’s **Settings → Pages**, select **GitHub Actions** as the deployment source. This one-time setup is required before the workflow can deploy.
 
-After setup, every push to `main` runs `.github/workflows/deploy-pages.yml` and deploys the latest site automatically. The workflow publishes only the HTML, CSS, JavaScript and logo files needed by the website.
+After setup, every push to `main` runs `.github/workflows/deploy-pages.yml` and deploys the latest site automatically. The workflow publishes only the HTML, CSS, JavaScript and image files needed by the website.
 
 ### First GitHub Pages deployment
 
@@ -31,5 +31,5 @@ The workflow now uses Node 24-based Actions and the pinned Ubuntu 24.04 runner, 
 - `mentor.html` — dedicated Meet Your Mentor profile page
 - `styles.css` — responsive design system and layout
 - `script.js` — mobile navigation, reveal effects and static email enquiry form
-- `images/` — site logo and source images
+- `images/` — site logo, mentor portrait and source images
 - `.github/workflows/deploy-pages.yml` — GitHub Pages CI/CD
